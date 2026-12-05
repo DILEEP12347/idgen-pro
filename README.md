@@ -30,6 +30,13 @@ With the server on: accounts are stored in MongoDB with bcrypt-hashed passwords 
 every generated card is saved, and `verify.html` checks a card reference against the database.
 Without the server the site falls back to localStorage (demo mode).
 
+## Deploy on Vercel (free Hobby plan)
+1. Push this repo to GitHub.
+2. On vercel.com choose **Add New → Project**, import the repo, keep **Framework Preset: Other** and leave build settings empty.
+3. Add environment variables: `MONGO_URI` (Atlas string ending in `/idgenpro`) and `JWT_SECRET` (any long random text).
+4. Deploy. In Atlas → Network Access allow `0.0.0.0/0`.
+`api/index.js` + `vercel.json` route every `/api/*` request to the Express app in `server/app.js`.
+
 ## API
 `POST /api/register` · `POST /api/login` · `POST /api/cards` (auth) · `GET /api/cards` (auth) · `GET /api/verify/:ref`
 
