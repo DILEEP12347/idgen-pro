@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verify ID | IDGen Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body><div id="app"></div>
+<script src="assets/app.js"></script>
+<script>
+document.getElementById('app').innerHTML=nav()+`<main class="wrap"><section class="glass" style="max-width:560px;margin:auto">
+<h1 class="grad">Verify an ID card</h1><p class="sub">Scan the QR code with any scanner and paste the text here, or type the card reference printed on the card.</p>
+<form id="v" style="display:grid;gap:14px"><input id="r" placeholder="Reference (e.g. S1A2B3C0) or scanned QR text" required><button class="btn block">Verify</button></form>
+<div id="res" style="margin-top:20px"></div></section></main>`;
+function ref(t){t=t.trim();try{const j=JSON.parse(t);if(j.ref)return j.ref}catch(e){}return t}
+async function check(t){const R=document.getElementById('res');const r=await api('/verify/'+encodeURIComponent(ref(t)));
+ if(r===null)R.innerHTML='<div class="msg err">Server not running. Start it with <b>npm start</b> in the server folder.</div>';
+ else if(!r.valid)R.innerHTML='<div class="msg err">No card found with this reference. Do not accept it.</div>';
+ else R.innerHTML=`<div class="msg ok" style="text-align:left"><b>✔ Valid ${esc(r.type)} ID</b><br>Name: ${esc(r.name)}<br>Organization: ${esc(r.org||'—')}<br>Role / course: ${esc(r.role||'—')}<br>Issued: ${new Date(r.issued).toLocaleDateString()}</div>`;}
+document.getElementById('v').onsubmit=e=>{e.preventDefault();check(document.getElementById('r').value)};
+const q=new URLSearchParams(location.search).get('ref');if(q){document.getElementById('r').value=q;check(q)}
+</script></body></html>

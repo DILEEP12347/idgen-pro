@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Event ID Card Generator | IDGen Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const RC={Organizer:['#be123c','#f43f5e'],VIP:['#b45309','#f59e0b'],Guest:['#1d4ed8','#38bdf8'],Volunteer:['#047857','#34d399']};
+initGenerator({key:'event',login:'eventlogin.html',theme:'t-event',
+title:'Event pass generator',sub:'Colour-coded passes with a QR code for entry checks.',
+style:d=>{const c=RC[d.role]||RC.Guest;return `--a1:${c[0]};--a2:${c[1]}`},
+fields:[{id:'event',label:'Event name'},{id:'name',label:'Full name'},{id:'org',label:'Organization',ph:'Company or institution'},{id:'contact',label:'Contact info',ph:'Email or phone'},{id:'gender',label:'Gender',type:'select',opts:['Male','Female','Other']},{id:'photo',label:'Profile photo',type:'photo'},{id:'role',label:'Role',type:'chips',opts:['Organizer','VIP','Guest','Volunteer'],full:1}],
+sample:[{event:'Tech Summit 2026',name:'John Smith',org:'Tech Solutions',contact:'john@tech.com',gender:'Male',role:'Organizer'},{event:'Tech Summit 2026',name:'Sarah Johnson',org:'Digital Innovations',contact:'sarah@digital.com',gender:'Female',role:'Guest'},{event:'Tech Summit 2026',name:'Priya Patel',org:'Innovate Labs',contact:'priya@innovate.com',gender:'Female',role:'VIP'}],
+card:(d,q)=>`<div class="hd"><b>${esc(d.event)}</b><small>Event pass</small></div>${photoHTML(d.photo,d.name)}<div class="nm">${esc(d.name)}</div><span class="role">${esc(d.role)}</span><div class="meta">${esc(d.org)}</div>${qrBox(q,100)}<div class="meta">${esc(d.contact)} · ${esc(d.gender)}</div><div class="ft">Scan QR code for verification · ${d.ref}</div>`});
+</script></body></html>

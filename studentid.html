@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student ID Card Generator | IDGen Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="assets/app.js"></script>
+<script>
+initGenerator({key:'student',login:'collegelogin.html',theme:'t-college',flip:true,
+title:'Student ID card',sub:'Two-sided card with a scannable QR code on the back.',
+style:()=>'--a1:#312e81;--a2:#7c3aed',
+fields:[{id:'college',label:'College name',full:1},{id:'address',label:'College address',full:1},{id:'name',label:'Student name'},{id:'id',label:'Student ID number'},{id:'course',label:'Course / program'},{id:'year',label:'Academic year',ph:'2024-2028'},{id:'dob',label:'Date of birth',type:'date'},{id:'blood',label:'Blood group',type:'select',opts:['A+','A-','B+','B-','AB+','AB-','O+','O-']},{id:'valid',label:'Valid until',type:'month'},{id:'photo',label:'Student photo',type:'photo',full:1}],
+sample:[{college:'Sample College',address:'City, State',name:'Ravi Kumar',id:'STU1001',course:'Computer Science',year:'2023-2027',dob:'2005-04-12',blood:'B+',valid:'2027-06'},{college:'Sample College',address:'City, State',name:'Sneha Reddy',id:'STU1002',course:'CSE',year:'2023-2027',dob:'2005-08-30',blood:'O+',valid:'2027-06'}],
+card:(d,q)=>`<div class="front"><div class="hd"><b>${esc(d.college)}</b><small>Student identity card</small></div>${photoHTML(d.photo,d.name)}<div class="nm">${esc(d.name)}</div><span class="role">${esc(d.course)}</span>
+<div class="rows"><div><span>ID No</span><b>${esc(d.id)}</b></div><div><span>Course</span><b>${esc(d.course)}</b></div><div><span>Year</span><b>${esc(d.year)}</b></div><div><span>Blood group</span><b>${esc(d.blood)}</b></div></div><div class="ft">Valid until ${fmtM(d.valid)}</div></div>
+<div class="back"><div class="hd" style="padding-bottom:20px"><b>${esc(d.college)}</b><small>Scan to verify</small></div>${qrBox(q,120)}<div class="rows"><div><span>Date of birth</span><b>${esc(d.dob)}</b></div><div><span>Valid until</span><b>${fmtM(d.valid)}</b></div><div><span>Address</span><b>${esc(d.address)}</b></div><div><span>Card ref</span><b>${d.ref}</b></div></div><div class="ft">If found, please return to the college office</div></div>`});
+</script></body></html>

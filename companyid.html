@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Company ID Badge Generator | IDGen Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const RC={HR:['#6d28d9','#a855f7'],Manager:['#1d4ed8','#3b82f6'],Employee:['#047857','#22c55e']};
+initGenerator({key:'company',login:'companylogin.html',theme:'t-company',cls:'wide',
+title:'Corporate ID badge',sub:'Role-coloured employee badges with QR verification.',
+style:d=>{const c=RC[d.role]||RC.Employee;return `--a1:${c[0]};--a2:${c[1]}`},
+fields:[{id:'company',label:'Company name',full:1},{id:'name',label:'Full name'},{id:'contact',label:'Contact information',ph:'Email or phone number'},{id:'gender',label:'Gender',type:'select',opts:['Male','Female','Other']},{id:'photo',label:'Profile photo',type:'photo'},{id:'role',label:'Designation',type:'chips',opts:['HR','Manager','Employee'],full:1}],
+sample:[{company:'Tech Corp',name:'John Doe',contact:'john@techcorp.com',gender:'Male',role:'HR'},{company:'Tech Corp',name:'Jane Smith',contact:'jane@techcorp.com',gender:'Female',role:'Manager'},{company:'Tech Corp',name:'Mike Johnson',contact:'mike@techcorp.com',gender:'Male',role:'Employee'}],
+card:(d,q)=>`<div class="side"><span class="pill">${esc(d.role)}</span><div><b>${esc(d.company)}</b><br><small>Employee badge</small></div>${qrBox(q,84)}<small>Scan QR code for verification</small></div><div class="main">${photoHTML(d.photo,d.name)}<div class="nm">${esc(d.name)}</div><div class="meta" style="font-weight:600">${esc(d.role)}</div><div class="meta">${esc(d.contact)}</div><div class="meta">${esc(d.gender)} · ${d.ref}</div></div>`});
+</script></body></html>

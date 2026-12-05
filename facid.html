@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faculty ID Card Generator | IDGen Pro</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css"></head>
+<body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="assets/app.js"></script>
+<script>
+initGenerator({key:'faculty',login:'collegelogin.html',theme:'t-college',
+title:'Faculty ID card',sub:'Professional staff ID with a verification QR code.',
+style:()=>'--a1:#0f172a;--a2:#2563eb',
+fields:[{id:'college',label:'College / university name',full:1},{id:'name',label:'Faculty full name'},{id:'dept',label:'Department'},{id:'phone',label:'Phone number',type:'tel'},{id:'email',label:'Email address',type:'email'},{id:'gender',label:'Gender',type:'select',opts:['Male','Female','Other']},{id:'valid',label:'Valid until',type:'month'},{id:'photo',label:'Photo (300×300 px recommended)',type:'photo',full:1}],
+sample:[{college:'Sample College',name:'Dr. Anita Rao',dept:'Computer Science',phone:'9876543210',email:'anita@college.edu',gender:'Female',valid:'2027-12'},{college:'Sample College',name:'Mr. Suresh Varma',dept:'CSE',phone:'9876500000',email:'suresh@college.edu',gender:'Male',valid:'2027-12'}],
+card:(d,q)=>`<div class="hd"><b>${esc(d.college)}</b><small>Faculty identity card</small></div>${photoHTML(d.photo,d.name)}<div class="nm">${esc(d.name)}</div><span class="role">${esc(d.dept)}</span>
+<div class="rows"><div><span>Phone</span><b>${esc(d.phone)}</b></div><div><span>Email</span><b>${esc(d.email)}</b></div><div><span>Gender</span><b>${esc(d.gender)}</b></div><div><span>Valid until</span><b>${fmtM(d.valid)}</b></div></div>${qrBox(q,90)}<div class="ft">Ref ${d.ref}</div>`});
+</script></body></html>
